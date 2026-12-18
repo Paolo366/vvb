@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Silences Interdit — Histoires érotiques pour adultes</title>
+    <meta name="description" content="Silences Interdit : une bibliothèque intime d'histoires érotiques pour adultes. Plongez dans des récits feutrés et raffinés. 18+.">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+    <!-- ===== Header ===== -->
+    <header class="site-header">
+        <a href="index.html" class="site-header__logo">Silences Interdit <span>· 18+</span></a>
+        <nav class="site-header__nav">
+            <a href="#bibliotheque" class="site-header__link">Explorer la bibliothèque</a>
+            <span class="badge-18">18+</span>
+        </nav>
+    </header>
+
+    <!-- ===== Hero plein écran ===== -->
+    <section class="hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__content">
+            <p class="hero__overline">Histoires érotiques · 18+</p>
+            <h1 class="hero__title">Silences Interdit</h1>
+            <p class="hero__subtitle">Une bibliothèque intime de récits feutrés, où chaque mot se murmure à l'oreille.</p>
+            <div class="hero__image-frame">
+                <!-- L'image est injectée par script.js depuis site_settings.hero_image_url.
+                     Si vide, la classe --empty est ajoutée pour afficher un dégradé de remplacement. -->
+                <img alt="">
+            </div>
+            <a href="#bibliotheque" class="btn-hero">Explorer la bibliothèque</a>
+            <p class="hero__disclaimer">Site destiné à un public <strong>adulte et consentant</strong>. Entrée réservée aux personnes majeures.</p>
+        </div>
+    </section>
+
+    <!-- ===== Bibliothèque ===== -->
+    <section class="library" id="bibliotheque">
+        <div class="library__inner">
+            <h2 class="section-title">Explorer la bibliothèque</h2>
+            <span class="section-title__rule"></span>
+            <p class="section-intro">Chaque histoire est un dialogue à voix basse, une parenthèse suspendue hors du temps.</p>
+            <p class="stories-meta" id="stories-count"></p>
+            <div class="cards" id="stories-grid">
+                <!-- Cartes injectées par script.js (renderHome). -->
+                <div class="empty-state">Chargement de la bibliothèque…</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <div class="site-footer__logo">Silences Interdit</div>
+        <p class="site-footer__disclaimer">Site destiné à un public <strong>adulte (18+)</strong>. Toutes les histoires sont des œuvres de fiction entre personnages majeurs et consentants.</p>
+        <nav class="site-footer__links">
+            <a href="#">Mentions légales</a>
+            <a href="#">CGV</a>
+            <a href="#">Contact</a>
+        </nav>
+        <p class="site-footer__copyright">&copy; <span id="year"></span> Silences Interdit. Tous droits réservés.</p>
+    </footer>
+
+    <!-- SDK Supabase (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Logique du site -->
+    <script src="script.js" defer></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

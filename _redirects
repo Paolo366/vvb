@@ -1,0 +1,17 @@
+# ============================================================================
+#  SILENCES INTERDIT — Redirections Netlify
+#  Fichier : _redirects (à la racine du dépôt)
+# ----------------------------------------------------------------------------
+#  URL propres vers les pages HTML statiques. Le statut 200 = réécriture
+#  (le navigateur garde la jolie URL, Netlify sert l'autre fichier en coulisses).
+# ============================================================================
+
+# Page d'histoire avec URL propre : /histoire/<uuid>
+/histoire/:id  /story.html?id=:id  200
+
+# Raccourcis d'administration
+/admin  /admin.html  200
+/login  /login.html  200
+
+# Fallback 404 : toute URL non matchée sert l'accueil avec un code 404
+/*  /index.html  404

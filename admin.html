@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration — Silences Interdit</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+
+    <!-- ===== Header admin ===== -->
+    <header class="admin-header">
+        <a href="admin.html" class="admin-header__logo">Silences Interdit <span>— Admin</span></a>
+        <div class="admin-header__actions">
+            <a href="index.html" class="btn-link">Voir le site</a>
+            <button type="button" class="btn-logout" id="btn-logout">Déconnexion</button>
+        </div>
+    </header>
+
+    <div class="wrap">
+
+        <!-- ===== Onglets ===== -->
+        <nav class="tabs">
+            <button class="tab-btn is-active" data-tab="stories" type="button">Mes histoires</button>
+            <button class="tab-btn" data-tab="edit" type="button">Ajouter / Modifier</button>
+            <button class="tab-btn" data-tab="settings" type="button">Paramètres du site</button>
+        </nav>
+
+        <!-- ===== Panel : Mes histoires ===== -->
+        <section class="tab-panel is-active" id="panel-stories">
+            <p class="section-sub">Toutes vos histoires publiées, triées par date de création.</p>
+            <div class="stories-toolbar">
+                <span class="stories-count" id="stories-count"></span>
+                <button class="btn btn--gold btn--small" type="button" onclick="document.querySelector('.tab-btn[data-tab=edit]').click();">+ Ajouter une histoire</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Couverture</th>
+                            <th>Titre</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stories-tbody">
+                        <tr><td colspan="5" class="cell-loading">Chargement…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== Panel : Ajouter / Modifier ===== -->
+        <section class="tab-panel" id="panel-edit">
+            <div class="form-card">
+                <h2 id="form-title">Ajouter une histoire</h2>
+                <p class="section-sub">Les champs marqués d'un * sont obligatoires.</p>
+
+                <div class="flash" id="story-flash"></div>
+
+                <form id="story-form" novalidate>
+                    <div class="form-row">
+                        <label for="title">Titre *</label>
+                        <input type="text" id="title" name="title" maxlength="200" data-counter="200" placeholder="Le titre de votre histoire">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="summary">Résumé</label>
+                        <textarea id="summary" name="summary" maxlength="500" data-counter="500" placeholder="Un résumé court qui apparaîtra sur la carte et en tête de lecture."></textarea>
+                        <p class="hint">Apparaît sur la carte d'histoire et en tête de page.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="content">Texte de l'histoire *</label>
+                        <textarea id="content" name="content" class="content" data-counter="50000" placeholder="Le texte complet de l'histoire. Séparez les paragraphes par une ligne vide."></textarea>
+                        <p class="hint">Séparez les paragraphes par une ligne vide (double retour à la ligne).</p>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="cover">Image de couverture</label>
+                        <input type="file" id="cover" name="cover" accept="image/jpeg,image/png,image/webp" data-preview=".cover-preview-target">
+                        <p class="hint">JPG, PNG ou WebP — 5 Mo max. Laissez vide pour conserver l'image actuelle.</p>
+                        <div class="upload-preview cover-preview-target" style="display:none;"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Accès *</label>
+                        <div class="radio-group">
+                            <label class="radio-pill"><input type="radio" name="is_premium" value="0" checked> Gratuit</label>
+                            <label class="radio-pill"><input type="radio" name="is_premium" value="1"> Premium</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="chariow_link">Lien Chariow (premium)</label>
+                        <input type="url" id="chariow_link" name="chariow_link" placeholder="https://...">
+                        <p class="hint">Lien de paiement Chariow spécifique à cette histoire. Si vide, le lien global (Paramètres) sera utilisé.</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--gold">Enregistrer</button>
+                        <button type="button" class="btn btn--ghost" id="btn-cancel-edit">Annuler</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== Panel : Paramètres du site ===== -->
+        <section class="tab-panel" id="panel-settings">
+            <div class="form-card">
+                <h2>Paramètres du site</h2>
+                <p class="section-sub">Image hero de la page d'accueil et lien Chariow global par défaut.</p>
+
+                <div class="flash" id="settings-flash"></div>
+
+                <form id="settings-form" novalidate>
+                    <div class="form-row">
+                        <label for="hero">Image hero (page d'accueil)</label>
+                        <input type="file" id="hero" name="hero" accept="image/jpeg,image/png,image/webp" data-preview=".hero-preview-target">
+                        <p class="hint">JPG, PNG ou WebP — 5 Mo max. Affichée dans le cadre hero. Laissez vide pour conserver l'actuelle.</p>
+                        <div class="upload-preview hero-preview-target" style="display:none;"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="default_chariow_link">Lien Chariow global par défaut</label>
+                        <input type="url" id="default_chariow_link" name="default_chariow_link" placeholder="https://...">
+                        <p class="hint">Utilisé pour les histoires premium sans lien Chariow spécifique.</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--gold">Enregistrer les paramètres</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Silences Interdit — Lecture</title>
+    <meta name="description" content="Lecture d'une histoire sur Silences Interdit. Œuvre de fiction pour adultes (18+).">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="story">
+
+    <!-- ===== Header ===== -->
+    <header class="site-header">
+        <a href="index.html" class="site-header__logo">Silences Interdit <span>· 18+</span></a>
+        <nav class="site-header__nav">
+            <a href="index.html#bibliotheque" class="site-header__link">Bibliothèque</a>
+            <span class="badge-18">18+</span>
+        </nav>
+    </header>
+
+    <!-- ===== Contenu de l'histoire (rendu par script.js) ===== -->
+    <main class="main">
+        <header class="story-head" id="story-head">
+            <!-- Badge, titre, filet, résumé et couverture injectés par renderStory(). -->
+        </header>
+        <section class="story-body" id="story-body">
+            <!-- Texte complet (gratuit ou premium débloqué) OU extrait premium avec bouton Débloquer. -->
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <div class="site-footer__logo">Silences Interdit</div>
+        <p class="site-footer__disclaimer">Site destiné à un public <strong>adulte (18+)</strong>. Toutes les histoires sont des œuvres de fiction entre personnages majeurs et consentants.</p>
+        <nav class="site-footer__links">
+            <a href="#">Mentions légales</a>
+            <a href="#">CGV</a>
+            <a href="#">Contact</a>
+        </nav>
+        <p class="site-footer__copyright">&copy; <span id="year"></span> Silences Interdit. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion — Silences Interdit Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+    <!-- Carte de connexion centrée (flexbox sur body[data-page="login"] via style.css) -->
+    <div class="login-card">
+        <a href="index.html" class="login-card__logo">Silences Interdit</a>
+        <p class="login-card__subtitle">Espace administration</p>
+        <span class="login-card__rule" aria-hidden="true"></span>
+
+        <form id="login-form" novalidate>
+            <div class="field">
+                <label class="field__label" for="email">Email</label>
+                <input class="field__input" type="email" id="email" name="email" autocomplete="username" placeholder="vous@exemple.com" required>
+            </div>
+            <div class="field">
+                <label class="field__label" for="password">Mot de passe</label>
+                <input class="field__input" type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+            </div>
+
+            <!-- Alerte d'erreur (masquée par défaut, affichée par script.js) -->
+            <div class="alert alert--error" id="login-alert" style="display:none;"></div>
+
+            <button type="submit" class="btn-submit"><span>Se connecter</span></button>
+        </form>
+
+        <a href="index.html" class="back-link">← Retour au site</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
